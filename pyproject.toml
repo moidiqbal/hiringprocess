@@ -1,0 +1,31 @@
+[project]
+name = "hiringprocess"
+version = "0.1.0"
+description = "Agent assisted end-to-end hiring workflows with MCP and API integrations"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "sqlmodel>=0.0.22,<1",
+  "httpx>=0.27,<1",
+  "jinja2>=3.1,<4",
+  "python-multipart>=0.0.9,<1",
+  "pydantic-settings>=2.5,<3",
+  "email-validator>=2,<3",
+  "langgraph>=1,<2",
+  "langchain>=1,<2",
+  "mcp>=2,<3",
+  "pypdf>=5,<7",
+  "python-docx>=1.1,<2",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=1,<2"]
+google = ["langchain-google-genai>=4,<5"]
+azure = ["langchain-openai>=1,<2"]
+aws = ["langchain-aws>=1,<2"]
+ollama = ["langchain-ollama>=1,<2"]
+all-model-providers = ["langchain-openai>=1,<2", "langchain-google-genai>=4,<5", "langchain-aws>=1,<2", "langchain-ollama>=1,<2"]
+
+[tool.uv]
+package = false
